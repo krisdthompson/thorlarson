@@ -1,0 +1,5 @@
+baseURL = "http://thor-stor.com/"
+languageCode = "en-us"
+title = "ThorStor by Thor Larson"
+theme = "ananke"
+disableKinds = ["taxonomy", "taxonomyTerm"]

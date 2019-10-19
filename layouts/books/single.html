@@ -1,0 +1,56 @@
+{{ define "header" }}{{ partial "page-header.html" . }}{{ end }}
+{{ define "main" }}
+  <div class="flex-l mt2 mw9">
+    <article class="center cf pv5 ph3 ph4-ns mw9">
+      <header>
+        <p class="f6 b helvetica tracked mt1 mb2">
+          {{ humanize .Section | upper  }}
+        </p>
+        <h1 class="f1 mt1 mb1">{{- .Title -}}</h1>
+        <h2 class="mt1 mb2">{{- .Params.subtitle -}}</h2>
+        
+      </header>
+
+       <div class="dt center nested-copy-line-height lh-copy f4 nested-links nested-img mid-gray"> 
+        <div class="dt w-90 center cf pv2 pv3-m pv3-ns">
+          <div id="cover" class="fl w-50 tc">
+            {{ if isset .Params "cover" }}
+              {{ with .Resources.GetMatch .Params.cover }}
+                {{ $thumb := .Resize "480x" }}
+                <img src="{{ $thumb }}">
+              {{ end }}
+            {{ end }}
+          </div>
+          <div id="description" class="fl w-50 pl3">
+            <h5 class="mt0 mb0">Description</h4>
+            <p class="mt1 f5">{{ if isset .Params "summary" }} {{ .Params.summary }} {{ end }}</p>
+            <p>{{ replace .Description "\n" "<br/>" | safeHTML}}</p>
+          </div>
+        </div>
+
+        {{ if isset .Params "inside" }}
+        <div id="inside" class="dt mv4 center">
+          {{ .Params.inside_caption }}
+          <img src="{{ .Params.inside }}">
+        </div>
+        {{ end }}
+        {{ .Content }}
+        <div id="samples" class="dt center bt pv3">
+          Samples Below:
+          {{ with .Resources.Match "samples/*" }}
+	    {{ range . }}
+              <div class="dt-row">
+                <div class="dtc ba bw2">
+                  <figure>
+                    <figcaption>{{.Title}}</figurecaption>
+                    <img src="{{ .RelPermalink }}">
+                  </figure>
+                </div>
+              </div>
+	    {{ end }}
+          {{ end }}
+        </div>
+      </div>
+    </article>
+  </div>
+{{ end }}
