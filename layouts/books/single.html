@@ -1,11 +1,16 @@
 {{ define "header" }}{{ partial "page-header.html" . }}{{ end }}
 {{ define "main" }}
-  <div class="flex-l mt2 mw9">
-    <article class="center cf pv5 ph3 ph4-ns mw9">
-      <header>
         <p class="f6 b helvetica tracked mt1 mb2">
-          {{ humanize .Section | upper  }}
+          {{ humanize "English Teaching Guides" | upper  }}
         </p>
+      <section class="flex flex-wrap mt2">
+        {{ range where .Site.Pages "Section" "books" }}
+            {{- partial "summary-with-image.html" . -}}
+        {{ end }}
+      </section>
+  <div class="flex-l mt2 mw9">
+    <article class="bt center cf pv2 ph1 ph4-ns mw9">
+      <header>
         <h1 class="f1 mt1 mb1">{{- .Title -}}</h1>
         <h2 class="mt1 mb2">{{- .Params.subtitle -}}</h2>
         

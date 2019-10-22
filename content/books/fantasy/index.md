@@ -1,7 +1,7 @@
 ---
 title: "Fabled Fantasy"
 author: Lars Thompson
-date: 2003
+date: 2003-06-01
 subtitle: On the Way to Hogwarts 
 description: |
   <b>A Classroom Guide to the Sources of Fantasy</b> 

@@ -1,7 +1,10 @@
 ---
 title: "English Teaching Guides"
 subtitle: "Ideas and Themes for English Language Arts"
-date: 2019-10-15T14:29:23-05:00
+date: 2019-10-15
+menu:
+  main:
+    weight: 30
 ---
 Throughout his career, Lars Thompson (Professor Emeritus, Queen's University), has been sharing his approach to English Language Arts with the education community. Lars's approach to language arts education has been developed over many years in the classroom with students and student teachers, and has been captured in the form of Teacher's Guides over the past several decades for you to use with your students.
 

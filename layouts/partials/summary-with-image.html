@@ -1,0 +1,15 @@
+  <a class="link" href="{{- .RelPermalink -}}">
+    <article class="dt mw4 flex flex-wrap hover-bg-gold bg-anmiate:hover b--gold">
+      {{ if isset .Params "cover" }}
+        <div class="dtc pa0 ma1 center">
+          {{ with .Resources.GetMatch .Params.cover }} 
+            {{ $thumb := .Resize "100x" }}
+            <img src="{{- $thumb.RelPermalink -}}" style="width: auto" alt="image from {{- .Title -}}">
+          {{ end }}
+        </div>
+        <div class="w-100 ph1">
+          <div class="f5 athelas tc lh-title">{{- .Title -}}</div>
+        </div>
+      {{ end }}
+    </article>
+  </a>

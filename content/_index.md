@@ -1,6 +1,9 @@
 ---
 title: "ThorStor - Thor Larson's English Shop"
-date: 2010-10-15T14:29:23-05:00
+date: 2010-10-15
+menu: 
+  main:
+    weight: 20
 ---
 **Ideas and Themes for English Language Arts**
 

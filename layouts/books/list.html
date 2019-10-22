@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="pa1 pa2-ns nested-copy-line-height nested-img">
+     <h3>{{- "English Teaching Guides" -}}</h3>
+     <section class="flex flex-wrap mt2">
+      {{ range .Pages }}
+          {{- partial "summary-with-image.html" . -}}
+      {{ end }}
+     </section>
+     <section class="cf pa1 f4 tl center measure-wide lh-copy mid-gray">
+       {{- .Content -}}
+     </section>
+  </article>
+{{ end }}
