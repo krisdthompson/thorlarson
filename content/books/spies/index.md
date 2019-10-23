@@ -12,7 +12,7 @@ description: |
   * Orwell and LeCarre
   * Contrad's Secret Agent
 
-cover: spies_cover480w.png 
+cover: spies_cover480w.jpg
 inside: spies_toc.png 
 inside_caption: Table of Contents
 resources:
