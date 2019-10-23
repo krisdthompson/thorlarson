@@ -6,19 +6,19 @@ subtitle: A Study of Existential Literature
 summary: A Study of Existential Literature
 description:
 
-cover: EssentiallyExistential_cover.png
-inside: EssentiallyExistential_toc.png
+cover: existential_cover480w.jpg
+inside: existential_toc.jpg
 inside_caption: Table of Contents
 
 resources:
-- src: samples/EssentiallyExistential_pg25.png
+- src: samples/existential_pg25.jpg
   title: Sample 1
-- src: samples/EssentiallyExistential_pg31.png
+- src: samples/existential_pg31.jpg
   title: Sample 2
-- src: samples/EssentiallyExistential_pg65.png
+- src: samples/existential_pg65.jpg
   title: Sample 3
-- src: samples/EssentiallyExistential_pg83.png
+- src: samples/existential_pg83.jpg
   title: Sample 4
-- src: samples/EssentiallyExistential_pg97.png
+- src: samples/existential_pg97.jpg
   title: Sample 5
 ---
