@@ -1,13 +1,5 @@
-{{ define "header" }}{{ partial "page-header.html" . }}{{ end }}
+{{ define "header" }}{{ partial "site-header.html" . }}{{ end }}
 {{ define "main" }}
-        <p class="f6 b helvetica tracked mt1 mb2">
-          {{ humanize "English Teaching Guides" | upper  }}
-        </p>
-      <section class="flex flex-wrap mt2">
-        {{ range where .Site.Pages "Section" "books" }}
-            {{- partial "summary-with-image.html" . -}}
-        {{ end }}
-      </section>
   <div class="flex-l mt2 mw9">
     <article class="bt center cf pv2 ph1 ph4-ns mw9">
       <header>
@@ -57,5 +49,15 @@
         </div>
       </div>
     </article>
+  </div>
+  <div class="mw8 center">
+    <p class="f6 b helvetica tracked mt1 mb2">
+      {{ humanize "English Teaching Guides" | upper  }}
+    </p>
+    <section class="flex flex-wrap mt2">
+      {{ range where .Site.Pages "Section" "books" }}
+        {{- partial "summary-with-image.html" . -}}
+      {{ end }}
+    </section>
   </div>
 {{ end }}

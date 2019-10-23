@@ -3,6 +3,7 @@ title: Machine Music
 subtitle: Fission & Fusion of Literature and Science
 author: Lars Thompson
 date: 2006
+type: books 
 description: |
   essays by Einstein
   Darwin and Newton excerpts

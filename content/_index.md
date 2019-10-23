@@ -1,12 +1,16 @@
 ---
-title: "ThorStor - Thor Larson's English Shop"
+title: "ThorStor"
 date: 2010-10-15
 menu: 
   main:
     weight: 20
 ---
-**Ideas and Themes for English Language Arts**
+Escape from the bookroom!
 
-**English Curricula for Students * Teachers * Librarians**
+Find new titles and ideas for your English Courses
 
-**Written and Published in Canada**
+Bring fact and fiction together
+
+Discounts for class sets & multiple copies
+
+Single copies $35

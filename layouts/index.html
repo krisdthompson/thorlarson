@@ -1,6 +1,9 @@
 {{ define "main" }}
-  <article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy mid-gray">
-    {{ .Content }}
+  <article class="cf ph1 ph2-l pv1 pv2-l mw8 center">
+    <img src="/ideas_banner.jpg" alt="Ideas and Themes for English Language Arts - English Curricula for Students * Teachers * Librarians - Written and Published in Canada">
+    <div class="tc w-80 center black-80 f4 b mid-gray">
+      {{ .Content }}
+    </div>
   </article>
   {{/* Define a section to pull recent posts from. For Hugo 0.20 this will default to the section with the most number of pages. */}}
   {{ $mainSections := .Site.Params.mainSections | default (slice "post") }}
@@ -12,17 +15,17 @@
     {{/* Derive the section name  */}}
     {{ $section_name := index (.Site.Params.mainSections) 0 }}
 
-    <div class="pa3 pa4-ns w-100 w-70-ns center">
+    <div class="ph3 ph4-ns mw8 center">
       {{/* Use $section_name to get the section title. Use "with" to only show it if it exists */}}
        {{ with .Site.GetPage "section" $section_name }}
-          <h1 class="flex-none">
+          <h3 class="pa1 mv0 flex-none">
             {{ $.Param "recent_copy" | default ("English Teaching Guides") }}
-          </h1>
+          </h3>
         {{ end }}
 
       {{ $n_posts := $.Param "recent_posts_number" | default 16 }}
 
-      <section class="flex flex-wrap mt2">
+      <section class="flex flex-wrap mt0">
         {{/* Range through the first $n_posts items of the section */}}
         {{ range (first $n_posts $section) }}
             {{- partial "summary-with-image.html" . -}}
