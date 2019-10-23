@@ -10,7 +10,7 @@ description: |
   International and Canadian poets
   support essays and activities 
 
-cover: rhyme_cover_240w.png 
+cover: rhyme_cover480w.jpg
 inside: rhyme_toc.png
 inside_caption: Table of Contents 
 resources:

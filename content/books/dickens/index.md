@@ -10,7 +10,7 @@ description: |
   * Hard Times
   * Great Expectations
   * A Tale of Two Cities
-cover: dickens_cover_720.jpg
+cover: dickens_cover480w.jpg
 resources:
 - src: samples/dickens_pg31_720.jpg
   title: Sample 1

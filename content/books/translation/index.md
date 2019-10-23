@@ -10,7 +10,7 @@ description: |
   Hebert's Kamarouska
   The play Tit-Coq
   Carrier's stories
-cover: translation_cover_240w.png	 
+cover: translation_cover480w.jpg
 resources:
 - src: samples/translation_pg79.png
   title: Sample 1

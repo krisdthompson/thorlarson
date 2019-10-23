@@ -11,7 +11,7 @@ description: |
   Titanic poetry
   Plays by Brecht & Frayn
   Durrenmatt's The Physicist
-cover: MachineMusicCover_240w.png  
+cover: machinemusic_cover240w.png 
 inside: MachineMusicToc_720w.png
 inside_caption: Table of Contents
 resources:
