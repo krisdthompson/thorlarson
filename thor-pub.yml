@@ -1,0 +1,20 @@
+---
+  - name: "Create and Publish Thor-Stor Static" 
+    hosts: localhost 
+    tasks:
+
+      - name: "remove existing web content"
+        file:
+          state: "{{ item }}"
+          path: "/var/www/thor-stor/"
+          mode: '0755'
+        with_items:
+          - absent
+          - directory
+        register: "output"
+
+      - name: "run hugo to generate static"
+        shell: hugo -s /home/krist/dev/thor-stor -d /var/www/thor-stor --cleanDestinationDir 
+        register: "output"
+
+      - debug: var=output.stdout_lines
