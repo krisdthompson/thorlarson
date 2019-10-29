@@ -14,7 +14,7 @@ description: |
   independant study
   Leacock and Twain
 
-cover: humor_cover240w.png 
+cover: humour_cover480w.jpg 
 inside: homour_insidecover.png
 inside_caption: What's Inside...
 resources:
