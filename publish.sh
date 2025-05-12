@@ -5,6 +5,5 @@
 # run build script
 ./build.sh
 
-# rm existing folder
-# scp -r public/* opeongo:~/thorlarson
-rsync -avz --delete --progress public/* opeongo:~/thorlarson
+# rsync to kttex
+rsync -avz --delete --progress public/* rocks:/var/www/sites/thorlarson
