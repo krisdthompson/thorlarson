@@ -3,3 +3,13 @@ languageCode = "en-us"
 title = "ThorStor by Thor Larson"
 theme = "ananke"
 # disableKinds = ["taxonomy"]
+
+[menu]
+  [[menu.obits]]
+    name = "O-bits"
+    url = "/obits/"
+    weight = 1
+  [[menu.obits]]
+    name = "ThorStor"
+    url = "/"
+    weight = 2
