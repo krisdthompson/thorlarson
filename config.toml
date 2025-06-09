@@ -13,3 +13,8 @@ theme = "ananke"
     name = "ThorStor"
     url = "/"
     weight = 2
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

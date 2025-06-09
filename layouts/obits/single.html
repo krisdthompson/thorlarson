@@ -2,7 +2,7 @@
 <div class="container">
   <div class="row">
     <div class="col-md-10 col-lg-8 mx-auto">
-      <article class="my-5">
+      <article class="my-5 obits-content-area">
         <h1>{{ .Title }}</h1>
         {{ with .Params.subtitle }}
         <h2 class="text-muted">{{ . }}</h2>
@@ -10,10 +10,15 @@
         <p class="text-muted">
           {{- with .Date -}}
             <time datetime="{{ .Format "2006-01-02 15:04:05" }}">
-              {{ .Format (.Site.Params.date_format | default "January 2, 2006") }}
+              {{ .Format ($.Site.Params.date_format | default "January 2, 2006") }}
             </time>
           {{- end -}}
         </p>
+
+        {{ with .Params.featured_image | default .Params.image }}
+          <img src="{{ . }}" class="img-fluid d-block mx-auto my-4" style="max-width: 600px;" alt="{{ $.Title }}">
+        {{ end }}
+
         <hr>
         {{ .Content }}
       </article>

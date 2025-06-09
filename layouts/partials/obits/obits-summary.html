@@ -1,21 +1,30 @@
 <div class="card h-100">
-  {{ $featured_image := .Param "featured_image" | default .Params.image }}
-  {{ if $featured_image }}
-    {{ with .Resources.GetMatch $featured_image }}
-      {{ $thumb := .Resize "400x" }}
-      <img src="{{ $thumb.RelPermalink }}" class="card-img-top" alt="{{ .Title }}">
+  {{ $title := .Title }}
+  {{ $image_url := "" }}
+  {{ with .Params.featured_image }}
+    {{ $image_url = . }}
+  {{ else }}
+    {{ $matches := findRE `<img.*?src="([^"]*)"` .Content 1 }}
+    {{ if $matches }}
+      {{ $image_url = index $matches 0 | replaceRE `^.*?src="([^"]*)".*$` "$1" }}
     {{ end }}
+  {{ end }}
+
+  {{ with $image_url }}
+    <img src="{{ . }}" class="card-img-top" alt="{{ $title }}">
   {{ end }}
   <div class="card-body d-flex flex-column">
     <h5 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h5>
-    <p class="card-text">{{ .Summary }}</p>
+    <div class="card-text">
+      {{ .Summary | replaceRE `<img[^>]*>` "" | safeHTML }}
+    </div>
     <a href="{{ .RelPermalink }}" class="btn btn-primary mt-auto">Read More</a>
   </div>
   <div class="card-footer">
     <small class="text-body-secondary">
       {{- with .Date -}}
         <time datetime="{{ .Format "2006-01-02 15:04:05" }}">
-          {{ .Format (.Site.Params.date_format | default "January 2, 2006") }}
+          {{ .Format ($.Site.Params.date_format | default "January 2, 2006") }}
         </time>
       {{- end -}}
     </small>
