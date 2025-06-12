@@ -1,0 +1,23 @@
+{
+  "name": "thorlarson",
+  "version": "1.0.0",
+  "description": "ThorLarson.com for Dad",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krisdthompson/thorlarson.com.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/krisdthompson/thorlarson.com/issues"
+  },
+  "homepage": "https://github.com/krisdthompson/thorlarson.com#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.6"
+  }
+}

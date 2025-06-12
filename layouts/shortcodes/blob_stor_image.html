@@ -1,0 +1,39 @@
+{{/*
+  Shortcode: blob_stor_image
+  Description: Renders an image from Azure Blob Storage with optional alignment and sizing.
+  Params:
+    src (string, required): The name of the image file in blob storage.
+    alt (string): The alt text for the image. Defaults to the src filename.
+    align (string): "left", "right", or "center".
+    max_width (string): CSS max-width value (e.g., "300px", "50%").
+    max_height (string): CSS max-height value.
+*/}}
+{{ $src := .Get "src" }}
+{{ $alt := .Get "alt" | default $src }}
+{{ $align := .Get "align" | default "" }}
+
+{{ $class := "img-fluid" }}
+{{ $style := "" }}
+
+{{/* Set alignment classes */}}
+{{ if eq $align "left" }}
+  {{ $class = printf "%s %s" $class "img-float-left" }}
+{{ else if eq $align "right" }}
+  {{ $class = printf "%s %s" $class "img-float-right" }}
+{{ else if eq $align "center" }}
+  {{ $class = printf "%s %s" $class "d-block mx-auto" }}
+{{ end }}
+
+{{/* Build style attribute for max_width and max_height */}}
+{{ with .Get "max_width" }}
+  {{ $style = printf "max-width: %s;" . }}
+{{ end }}
+{{ with .Get "max_height" }}
+  {{ $style = printf "%s max-height: %s;" $style . }}
+{{ end }}
+
+{{ if $src }}
+  <img src="{{ site.Params.blob_stor_url }}{{ $src }}" class="{{ $class }}" alt="{{ $alt }}" {{ with $style }}style="{{ . | safeCSS }}"{{ end }}>
+{{ else }}
+  {{ warnf "Missing 'src' for blob_stor_image shortcode on page: %s" .Page.File.Path }}
+{{ end }} 

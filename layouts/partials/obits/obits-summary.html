@@ -1,4 +1,4 @@
-<div class="card h-100">
+<div class="card h-100 obits-card-style">
   {{ $title := .Title }}
   {{ $image_url := "" }}
   {{ with .Params.featured_image }}
@@ -14,9 +14,13 @@
     <img src="{{ . }}" class="card-img-top" alt="{{ $title }}">
   {{ end }}
   <div class="card-body d-flex flex-column">
-    <h5 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h5>
+    <h5 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title | safeHTML }}</a></h5>
     <div class="card-text">
-      {{ .Summary | replaceRE `<img[^>]*>` "" | safeHTML }}
+      {{ with .Description }}
+        {{ . | safeHTML }}
+      {{ else }}
+        {{ .Summary | replaceRE `<img[^>]*>` "" | safeHTML }}
+      {{ end }}
     </div>
     <a href="{{ .RelPermalink }}" class="btn btn-primary mt-auto">Read More</a>
   </div>

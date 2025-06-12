@@ -3,7 +3,8 @@
   <div class="row">
     <div class="col-md-10 col-lg-8 mx-auto">
       <article class="my-5 obits-content-area">
-        <h1>{{ .Title }}</h1>
+        {{ partial "obits/breadcrumb.html" . }}
+        <h1>{{ .Title | safeHTML }}</h1>
         {{ with .Params.subtitle }}
         <h2 class="text-muted">{{ . }}</h2>
         {{ end }}
@@ -16,11 +17,15 @@
         </p>
 
         {{ with .Params.featured_image | default .Params.image }}
-          <img src="{{ . }}" class="img-fluid d-block mx-auto my-4" style="max-width: 600px;" alt="{{ $.Title }}">
+          <img src="{{ . }}" class="img-fluid d-block mx-auto my-4" alt="{{ $.Title }}">
         {{ end }}
 
         <hr>
         {{ .Content }}
+        <hr>
+        <a href="{{ "/obits/" | relURL }}" class="btn btn-primary">
+          <i class="bi bi-arrow-left-circle"></i> Return to List
+        </a>
       </article>
     </div>
   </div>

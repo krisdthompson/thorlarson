@@ -18,3 +18,7 @@ theme = "ananke"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+[params]
+  blob_stor_url = "https://thorstor.blob.core.windows.net/stor/"
+  blob_stor_default_max_width = 600
