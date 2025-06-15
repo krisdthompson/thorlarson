@@ -1,4 +1,11 @@
-resources/*
-public/*
-themes/*
+# Hugo
+public/
+resources/
 .hugo_build.lock
+hugo_stats.json
+
+# NPM
+node_modules/
+
+# OS
+.DS_Store

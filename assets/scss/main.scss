@@ -1,0 +1,70 @@
+/* Main SCSS file for the obits section */
+
+// 1. Override Bootstrap default variables
+$primary: #BF5700; // A slightly richer "Burnt Orange"
+$body-color: rgb(85, 17, 29);
+$body-bg: rgb(243, 235, 214);
+
+// 2. Import all of Bootstrap's CSS
+@import "bootstrap/scss/bootstrap";
+
+// 3. Add custom obits styles
+.bg-obits-dark-brown {
+  background-color: rgb(85, 17, 29) !important;
+}
+
+.text-obits-light,
+.text-obits-light a,
+.text-obits-light a:hover {
+  color: rgb(243, 235, 214) !important;
+}
+
+.obits-header-title {
+  color: var(--bs-primary) !important;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.obits-content-area img {
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+}
+
+.obits-content-area .img-float-left {
+  float: left;
+  margin-top: 0.5rem;
+  margin-right: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.obits-content-area .img-float-right {
+  float: right;
+  margin-top: 0.5rem;
+  margin-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.clear-float {
+  clear: both;
+}
+
+.navbar a, .footer a {
+    color: #FFC04D !important;
+}
+
+.navbar a:hover, .footer a:hover {
+    color: #FFDAB9 !important;
+}
+
+.navbar .btn-primary {
+    background-color: #FFC04D;
+    border-color: #FFC04D;
+    color: #212529 !important;
+}
+
+.navbar .btn-primary:hover {
+    background-color: #FFDAB9;
+    border-color: #FFDAB9;
+}

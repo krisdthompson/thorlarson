@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ $.Site.LanguageCode | default "en" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title | plainify }} - O-bits</title>
+    {{ hugo.Generator }}
+
+    {{ $opts := dict "transpiler" "dartsass" "includePaths" (slice "node_modules") }}
+    {{ $styles := resources.Get "scss/main.scss" | toCSS $opts | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Obits Custom CSS -->
+    <link rel="stylesheet" href="{{ "css/thorstor.css" | relURL }}">
+
+    {{ block "favicon" . }}
+      {{ partialCached "site-favicon.html" . }}
+    {{ end }}
+
+    {{ if .OutputFormats.Get "RSS" }}
+    {{ with .OutputFormats.Get "RSS" }}
+      <link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" />
+      <link href="{{ .RelPermalink }}" rel="feed" type="application/rss+xml" title="{{ $.Site.Title }}" />
+      {{ end }}
+    {{ end }}
+
+    {{- template "_internal/opengraph.html" . -}}
+    {{- template "_internal/schema.html" . -}}
+    {{- template "_internal/twitter_cards.html" . -}}
+
+    {{ if eq (getenv "HUGO_ENV") "production" | or (eq .Site.Params.env "production")  }}
+      {{ template "_internal/google_analytics.html" . }}
+    {{ end }}
+	{{ block "head" . }}{{ partial "head-additions.html" }}{{ end }}
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+
+    <header>
+      {{ block "header" . }}{{ partial "obits/obits-header.html" .}}{{ end }}
+    </header>
+    <main class="pb-5" role="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="footer mt-auto bg-obits-dark-brown text-obits-light py-4">
+      {{ block "footer" . }}{{ partial "obits/obits-footer.html" . }}{{ end }}
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    {{ block "scripts" . }}{{ partialCached "site-scripts.html" . }}{{ end }}
+  </body>
+</html> 

@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand-sm navbar-dark bg-obits-dark-brown">
+  <div class="container">
+    <span class="navbar-brand mb-0 h1">{{ .Title | safeHTML }}</span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#obitsNavbar" aria-controls="obitsNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="obitsNavbar">
+      {{ if .Site.Menus.obits }}
+      <ul class="navbar-nav ms-auto">
+        {{ range .Site.Menus.obits }}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ .URL }}" title="{{ .Name }} page">{{ .Name }}</a>
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
+</nav> 
