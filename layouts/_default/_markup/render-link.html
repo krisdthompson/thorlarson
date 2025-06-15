@@ -1,0 +1,6 @@
+<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "http" }} target="_blank" rel="noopener"{{ end }}>
+  {{ .Text | safeHTML }}
+  {{ if strings.HasPrefix .Destination "http" }}
+    <i class="bi bi-box-arrow-up-right ms-1"></i>
+  {{ end }}
+</a> 

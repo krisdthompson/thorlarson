@@ -6,7 +6,7 @@ theme = "ananke"
 
 [menu]
   [[menu.obits]]
-    name = "O-bits"
+    name = "Obits"
     url = "/obits/"
     weight = 1
   [[menu.obits]]
@@ -18,6 +18,14 @@ theme = "ananke"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.renderHooks.link]
+      enable = true
+      [markup.goldmark.renderHooks.link.element]
+        [markup.goldmark.renderHooks.link.element.destination]
+          [markup.goldmark.renderHooks.link.element.destination.transform]
+            target = "_blank"
+        [markup.goldmark.renderHooks.link.element.properties]
+          "rel" = "external noopener noreferrer"
 
 [params]
   blob_stor_url = "https://thorstor.blob.core.windows.net/stor/"

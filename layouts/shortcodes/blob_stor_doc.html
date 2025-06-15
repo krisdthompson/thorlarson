@@ -1,0 +1,26 @@
+{{/*
+  Shortcode: blob_stor_doc
+  Description: Renders a link to a document from Azure Blob Storage.
+  Params:
+    src (string, required): The name of the document file in blob storage.
+    text (string): The link text. Defaults to the src filename.
+    icon (string): A Bootstrap icon class to display before the link text (e.g., "bi-file-pdf-fill").
+    newtab (bool): If true, opens link in a new tab. Defaults to true.
+*/}}
+
+{{ $src := .Get "src" }}
+{{ $text := .Get "text" | default $src }}
+{{ $icon := .Get "icon" | default "" }}
+{{ $newtab := .Get "newtab" | default true }}
+{{ $url := printf "%s%s?download=true" site.Params.blob_stor_url $src }}
+
+{{ if $src }}
+  <a href="{{ $url }}" class="d-block mb-2" {{ if eq $newtab true }}target="_blank" rel="noopener noreferrer"{{ end }}>
+    {{ if $icon }}
+      <i class="bi {{ $icon }} me-2"></i>
+    {{ end }}
+    {{ $text }}
+  </a>
+{{ else }}
+  {{ warnf "Missing 'src' for blob_stor_doc shortcode on page: %s" .Page.File.Path }}
+{{ end }} 

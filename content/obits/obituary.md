@@ -3,8 +3,6 @@ title: "Lars Henry Thompson"
 date: 2025-04-01
 weight: 1
 ---
-<h3 class="text-center">Lars Henry Thompson</h3>
-{{< clear_image >}}
 {{< blob_stor_image src="dadphoto_pickone2.jpg" alt="Dad Photo - Lars Henry Thompson" align="center" >}}
 {{< clear_image >}}
 <div class="text-center">
