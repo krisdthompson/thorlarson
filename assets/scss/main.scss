@@ -1,12 +1,11 @@
 /* Main SCSS file for the obits section */
 
-// 1. Override Bootstrap default variables
-$primary: #BF5700; // A slightly richer "Burnt Orange"
-$body-color: rgb(85, 17, 29);
-$body-bg: rgb(243, 235, 214);
-
-// 2. Import all of Bootstrap's CSS
-@import "bootstrap/scss/bootstrap";
+// 1. Import Bootstrap and override variables
+@use "bootstrap/scss/bootstrap" with (
+  $primary: #BF5700, // A slightly richer "Burnt Orange"
+  $body-color: rgb(85, 17, 29),
+  $body-bg: rgb(243, 235, 214)
+);
 
 // 3. Add custom obits styles
 .bg-obits-dark-brown {
@@ -67,4 +66,16 @@ $body-bg: rgb(243, 235, 214);
 .navbar .btn-primary:hover {
     background-color: #FFDAB9;
     border-color: #FFDAB9;
+}
+
+.obits-card-style {
+  .card-img-top {
+    max-height: 300px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    padding: 1rem 1rem 0 1rem;
+  }
 }

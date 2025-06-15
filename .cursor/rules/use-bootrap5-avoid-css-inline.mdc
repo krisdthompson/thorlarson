@@ -1,0 +1,7 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+* avoid using inline css
+* use boostrap5 when possible

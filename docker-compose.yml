@@ -1,0 +1,20 @@
+version: '3'
+services:
+  hugo:
+    build: .
+    ports:
+      - "1313:1313"
+    volumes:
+      - .:/site
+    command: server -D --bind 0.0.0.0
+    environment:
+      - HUGO_ENV=development
+
+  download-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - BLOB_STOR_URL=https://thorstor.blob.core.windows.net/stor/ 

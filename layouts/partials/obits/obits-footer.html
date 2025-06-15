@@ -1,25 +1,16 @@
-<footer class="bg-obits-dark-brown text-obits-light py-4 mt-auto">
-  <div class="container">
+<div class="container">
     <div class="d-flex justify-content-between align-items-center">
-      <div class="text-start">
-        <a class="text-decoration-none" href="{{ .Site.BaseURL }}">
-          &copy; {{ with .Site.Copyright | default .Site.Title }} {{ . | safeHTML }} {{ now.Format "2006"}} {{ end }}
-        </a>
-      </div>
-      <div class="text-end">
-        {{ partial "obits/obits-social-follow.html" . }}
+      <a class="text-decoration-none" href="{{ .Site.BaseURL }}">
+        &copy; {{ with .Site.Copyright | default .Site.Title }} {{ . | safeHTML }} {{ now.Format "2006"}} {{ end }}
+      </a>
+      <div>
+        <i class="bi bi-book fs-4 mx-1" title="Book"></i>
+        <i class="bi bi-pen fs-4 mx-1" title="Pen"></i>
+        <i class="bi bi-building fs-4 mx-1" title="Building"></i>
+        <i class="bi bi-tree fs-4 mx-1" title="Nature"></i>
+        <i class="bi bi-house fs-4 mx-1" title="House"></i>
+        <i class="bi bi-people fs-4 mx-1" title="Family"></i>
+        <i class="bi bi-tools fs-4 mx-1" title="Craft"></i>
       </div>
     </div>
-    <div class="text-center pt-3">
-      <i class="bi bi-book fs-4 mx-2" title="Book"></i>
-      <i class="bi bi-pen fs-4 mx-2" title="Pen"></i>
-      <i class="bi bi-scroll fs-4 mx-2" title="Scroll"></i>
-      <i class="bi bi-building fs-4 mx-2" title="Building"></i>
-      <i class="bi bi-tree fs-4 mx-2" title="Nature"></i>
-      <i class="bi bi-house fs-4 mx-2" title="House"></i>
-      <i class="bi bi-people fs-4 mx-2" title="Family"></i>
-      <i class="bi bi-sailboat fs-4 mx-2" title="Boats"></i>
-      <i class="bi bi-tools fs-4 mx-2" title="Craft"></i>
-    </div>
-  </div>
-</footer> 
+  </div> 

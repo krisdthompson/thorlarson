@@ -1,8 +1,11 @@
 ---
 title: "Lars' Legacy: A Poem"
 date: 2025-05-07
-weight: 2
+weight: 4
 ---
+
+{{< blob_stor_image src="dadphoto_legacy1.jpg" max_width="600" max_height="400" align="center" >}}
+
 
 He came over from England as a small boy,  <i class="bi bi-person-walking"></i>  
 so lucky their ship, to make the long trip. <i class="bi bi-suitcase-fill"></i>   
