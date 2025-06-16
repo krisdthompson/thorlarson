@@ -1,5 +1,12 @@
 <nav class="navbar navbar-expand-sm navbar-dark bg-obits-dark-brown">
   <div class="container">
+    {{ $logo := resources.Get "images/thorhammer_logo.png" }}
+    {{ if $logo }}
+      {{ $logo := $logo.Resize "x50" }}
+      <a class="navbar-brand" href="{{ .Site.BaseURL | default "/" }}">
+        <img src="{{ $logo.RelPermalink }}" alt="Logo" height="50">
+      </a>
+    {{ end }}
     <span class="navbar-brand mb-0 h1">{{ .Title | safeHTML }}</span>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#obitsNavbar" aria-controls="obitsNavbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
