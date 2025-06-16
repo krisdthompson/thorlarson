@@ -1,6 +1,5 @@
 ---
 title: "The Eagle Lake Cabins"
-date: 2025-05-15
 weight: 3
 ---
 
@@ -12,6 +11,8 @@ Lars came across a property on an island north of Kingston Ontario. After years 
 
 His approach was inspired - instead of building modern cottages, he wanted to preserve and rebuild pioneer log cabins, teaching his children valuable skills while creating lasting memories. A few years earlier McLaughlin Woodworking Museum in Kingston had recently restored a pioneer log cabin, and Lars was intrigued.
 
+{{< blob_stor_image src="cabins_painting.jpg" alt="Dad Photo - Cabin Back" max_width=500 align="left" >}}
 
+Dad said: Best Project Ever!
 
-{{< clear_image >}}
+{{< blob_stor_image src="dadphoto_cabinback.jpg" alt="Dad Photo - Cabin Back" max_width=500 align="center" >}}

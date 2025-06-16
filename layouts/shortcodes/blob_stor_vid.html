@@ -1,0 +1,15 @@
+{{- $src := .Get "src" -}}
+{{- $poster := .Get "poster" -}}
+{{- $width := .Get "width" | default "100%" -}}
+{{- $height := .Get "height" | default "auto" -}}
+
+{{- if $src -}}
+<div class="ratio ratio-16x9">
+  <video controls width="{{ $width }}" height="{{ $height }}"{{ with $poster }} poster="{{ $.Site.Params.blob_stor_url }}{{ . }}"{{ end }}>
+    <source src="{{ .Site.Params.blob_stor_url }}{{ $src }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+{{- else -}}
+{{- errorf "missing src for blob_stor_vid" -}}
+{{- end -}} 
