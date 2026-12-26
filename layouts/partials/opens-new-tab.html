@@ -1,0 +1,18 @@
+{{- /* Returns true when a link to the given URL opens a new tab (ruled by Kris
+2026-12-02): an outside site or a download opens new; a page on this site or on
+one of Kris's own sites (params.links.ownHosts, any www or other subdomain)
+stays in the same tab. A caller writes target="_blank" rel="noopener" when true.
+The same partial as in the austinvoicedata repo. */ -}}
+{{- $u := urls.Parse (string .) -}}
+{{- $new := false -}}
+{{- if in (slice "http" "https") (lower $u.Scheme) -}}
+  {{- $host := lower $u.Hostname -}}
+  {{- $own := false -}}
+  {{- range site.Params.links.ownHosts -}}
+    {{- if or (eq $host .) (strings.HasSuffix $host (printf ".%s" .)) -}}{{- $own = true -}}{{- end -}}
+  {{- end -}}
+  {{- $new = not $own -}}
+{{- end -}}
+{{- $ext := strings.TrimPrefix "." (lower (path.Ext $u.Path)) -}}
+{{- if and $ext (in site.Params.links.downloadExts $ext) -}}{{- $new = true -}}{{- end -}}
+{{- return $new -}}
