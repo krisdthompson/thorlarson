@@ -30,3 +30,10 @@ theme = "ananke"
 [params]
   blob_stor_url = "https://thorstor.blob.core.windows.net/stor/"
   blob_stor_default_max_width = 600
+
+# The new-tab rule (layouts/partials/opens-new-tab.html), as in the austinvoicedata repo.
+# A link to one of these, or to any subdomain of one, stays in the same tab. opeongo.net is
+# left out on purpose: its apps open a new tab.
+[params.links]
+  ownHosts = ["austinvoicedata.com", "krisdthompson.com", "clodemode.com", "thorlarson.com"]
+  downloadExts = ["pdf", "zip", "gz", "tgz", "tar", "dmg", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "csv", "mp3", "mp4", "mov"]
